@@ -4,10 +4,13 @@
 형식: `- [[개념명]] — 별칭1, 별칭2 — 대분류/기술명`
 
 ## cs
+- [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
+- [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
 
 ## language
 
 ## framework
+- [[environment-variables]] — 환경변수, env, NEXT_PUBLIC, .env.local — framework/nextjs
 
 ## library
 
