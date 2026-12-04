@@ -1,0 +1,11 @@
+{
+  "repos": [
+    { "name": "bopl", "path": "C:/workspace/bopl" },
+    { "name": "car-compare", "path": "C:/workspace/car-compare" }
+  ],
+  "gitAuthorEmail": "",
+  "maxNewConcepts": 3,
+  "maxPromptChars": 400,
+  "maxCommandsPerSession": 15,
+  "claudeProjectsDir": ""
+}
