@@ -1,8 +1,8 @@
 # 회사 업무 내용이 들어가는 파일 (로컬 전용)
 logs/*
 !logs/.gitkeep
-inbox.md
-config.json
+/inbox.md
+/config.json
 
 # 실행 상태
 .cache/

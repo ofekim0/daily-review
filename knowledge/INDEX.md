@@ -5,6 +5,7 @@
 
 ## cs
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
+- [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
 
 ## language

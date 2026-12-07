@@ -133,8 +133,15 @@ const EDIT_TOOLS = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit']);
 const sessions = new Map(); // sessionId -> {...}
 
 for (const file of walk(claudeDir)) {
-  if (fs.statSync(file).mtime < since) continue;
-  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  // 목록을 읽은 뒤 Claude Code가 세션 파일을 정리(삭제)하는 경우가 있어 사라진 파일은 건너뛴다.
+  let lines;
+  try {
+    if (fs.statSync(file).mtime < since) continue;
+    lines = fs.readFileSync(file, 'utf8').split('\n');
+  } catch (e) {
+    if (e.code === 'ENOENT') continue;
+    throw e;
+  }
   for (const line of lines) {
     if (!line.trim()) continue;
     let o;
@@ -189,7 +196,9 @@ if (fs.existsSync(INBOX)) {
 
 // ---------- digest 작성 ----------
 const dates = [...new Set([...Object.keys(commitsByDate), ...Object.keys(sessionsByDate)])].sort();
-const empty = !dates.length && !uncommitted.length && !inbox;
+// 커밋 안 된 변경은 "현재 상태"라서 쉬는 날에도 남아 있다(작업 메모 파일 등).
+// 그래서 같은 구간에 커밋·세션·inbox 중 하나라도 있을 때만 작업으로 본다.
+const empty = !dates.length && !inbox;
 const out = [];
 
 out.push('# 작업 수집 결과', '');

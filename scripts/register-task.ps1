@@ -4,8 +4,10 @@ $ErrorActionPreference = 'Stop'
 $runScript = Join-Path $PSScriptRoot 'run-daily.ps1'
 $taskName = 'DailyReview'
 
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$runScript`""
+# Windows 11 기본 터미널(Windows Terminal)은 -WindowStyle Hidden 을 무시해 빈 창이 뜬다.
+# conhost --headless 로 감싸면 창 없이 실행된다.
+$action = New-ScheduledTaskAction -Execute 'conhost.exe' `
+    -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$runScript`""
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At '16:30'
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1) -MultipleInstances IgnoreNew
