@@ -9,6 +9,7 @@
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
 
 ## language
+- [[discriminated-union]] — 판별 유니온, tagged union, 타입 좁히기, narrowing, in 연산자 좁히기, 타입 가드 — language/typescript
 
 ## framework
 - [[environment-variables]] — 환경변수, env, NEXT_PUBLIC, .env.local — framework/nextjs
@@ -16,5 +17,7 @@
 ## library
 
 ## tooling
+- [[backward-compatible-deploy]] — 하위 호환 배포, 배포 시차 대응, 배포 순서, expand-contract, parallel change — tooling/deployment
+- [[mcp]] — MCP, Model Context Protocol, MCP 서버, 커넥터, 도구 연동 — tooling/ai-tools
 
 ## domain
