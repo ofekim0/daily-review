@@ -6,7 +6,9 @@
 ## cs
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
 - [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
+- [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기 — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
+- [[x-forwarded-for]] — X-Forwarded-For, XFF, X-Real-IP, 클라이언트 IP, 프록시 뒤 IP — cs/network
 
 ## language
 - [[discriminated-union]] — 판별 유니온, tagged union, 타입 좁히기, narrowing, in 연산자 좁히기, 타입 가드 — language/typescript
@@ -15,6 +17,7 @@
 - [[environment-variables]] — 환경변수, env, NEXT_PUBLIC, .env.local — framework/nextjs
 
 ## library
+- [[sentry]] — Sentry, 에러 모니터링, 오류 수집, error tracking, onRequestError — library/sentry
 
 ## tooling
 - [[backward-compatible-deploy]] — 하위 호환 배포, 배포 시차 대응, 배포 순서, expand-contract, parallel change — tooling/deployment
