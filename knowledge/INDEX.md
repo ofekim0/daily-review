@@ -17,10 +17,13 @@
 - [[environment-variables]] — 환경변수, env, NEXT_PUBLIC, .env.local — framework/nextjs
 
 ## library
+- [[nextauth-callbacks]] — NextAuth 콜백, Auth.js callbacks, jwt 콜백, session 콜백, events.signOut, useSession, getSession — library/next-auth
 - [[sentry]] — Sentry, 에러 모니터링, 오류 수집, error tracking, onRequestError — library/sentry
 
 ## tooling
 - [[backward-compatible-deploy]] — 하위 호환 배포, 배포 시차 대응, 배포 순서, expand-contract, parallel change — tooling/deployment
+- [[git-worktree]] — git worktree, 워크트리, 브랜치 동시 체크아웃 — tooling/git
 - [[mcp]] — MCP, Model Context Protocol, MCP 서버, 커넥터, 도구 연동 — tooling/ai-tools
 
 ## domain
+- [[card-expiry-format]] — 카드 유효기간 형식, MMYY, YYMM, expiry date, 카드 만료일 — domain/payment

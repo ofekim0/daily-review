@@ -9,6 +9,7 @@
 
 ## 개인정보 보호
 - 🔴 [[jwt]]
+- 🔴 [[card-expiry-format]]
 
 ## 인가 (권한 검사)
 - 🔴 [[idor]]

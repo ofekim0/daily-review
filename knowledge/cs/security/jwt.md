@@ -6,7 +6,7 @@ status: 🔴
 version: 공통 (RFC 7519)
 aliases: [JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, access token, refresh token, 토큰 폐기, token revoke]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 verified: false
 ---
 
@@ -26,6 +26,12 @@ verified: false
   - **access token**: 수명이 짧다(분 단위). API 호출에 쓴다.
   - **refresh token**: 수명이 길다(일 단위). access가 만료되면 새 access를 받는 데만 쓴다.
   - 폐기가 필요하면 서버에 상태를 둔다: refresh 토큰을 DB에 저장해 두고 로그아웃 때 삭제(또는 폐기 표시), access는 `jti` 차단 목록(denylist)이나 사용자별 토큰 버전으로 막는다. 즉 "완전한 stateless"를 일부 포기하는 것이다.
+### 개인정보는 토큰 밖으로: 사용자 정보 API
+- 토큰에는 **식별자(`sub`)와 권한 판단에 필요한 최소 정보만** 넣고, 이름·전화번호처럼 화면 표시용 정보는 **로그인한 본인 정보를 돌려주는 API**(`GET /me` 류)로 따로 받는 것이 일반적이다. OpenID Connect의 **UserInfo 엔드포인트**가 같은 패턴이다(ID 토큰은 최소 claim, 나머지는 access token으로 UserInfo 조회).
+- 받은 정보를 어디에 둘지가 다음 문제다. 브라우저 저장소에 평문으로 두면 토큰에서 뺀 의미가 줄어든다. 서버(BFF·Next 서버)가 받아 **암호화된 세션 쿠키**나 서버 세션에 보관하고, 화면에는 필요한 필드만 내보내는 방식이 흔하다.
+- 이 API가 실패해도 로그인은 유지되게(타임아웃·재시도 간격·기존 값 유지) 설계해야 한다. 표시용 정보 하나 때문에 로그인이 막히면 안 된다.
+- 기존 화면이 토큰 필드명을 직접 읽고 있다면, 새 API 응답을 **같은 필드명**으로 합쳐 내보내면 화면을 고치지 않고 전환할 수 있다. 배포는 "API 추가 → 프론트 전환 → 토큰에서 제거" 순서([[backward-compatible-deploy]]).
+
 - **decode vs verify**: 라이브러리의 `decode`는 서명을 확인하지 않고 payload만 읽는다. 받은 토큰을 믿어도 되는지 판단할 때는 반드시 `verify`(서명·만료 검사)를 써야 한다.
 
 ## 예시
@@ -63,12 +69,15 @@ async function logout(refreshToken: string, accessJti: string, accessExp: number
 
 ## 실무에서 마주친 맥락
 - [[2026-12-09]] — 보안 점검 과제로 "로그아웃 후에도 토큰이 유효한 문제"와 "토큰 payload의 개인정보 제거" 작업플랜을 검토하고, 로그아웃 시 서버에 토큰 폐기를 요청하는 프론트 작업에 착수
+- [[2026-12-10]] — 토큰 payload의 개인정보를 빼기 위해 사용자 정보 API로 받아 서버 측 암호화 쿠키에 보관하는 프론트 작업([[nextauth-callbacks]]), access 수명 단축에 맞춰 낡은 토큰이 외부로 넘어가는 경로 보완
 
 ## 복습 질문
 - JWT의 payload를 서명 키 없이 읽을 수 있는 이유는? 그러면 서명은 무엇을 보장하나?
 - 로그아웃했는데도 이전 access token으로 API가 호출되는 이유와, 이를 막는 방법 두 가지는?
 - `decode`와 `verify`는 각각 언제 써야 하나?
+- 토큰에서 이름·전화번호를 뺐을 때 화면은 그 값을 어디서 받아야 하나? 받은 값은 어디에 보관하는 게 좋은가?
 
 ## 공식 문서
 - https://datatracker.ietf.org/doc/html/rfc7519
 - https://jwt.io/introduction
+- https://openid.net/specs/openid-connect-core-1_0.html (5.3 UserInfo Endpoint)
