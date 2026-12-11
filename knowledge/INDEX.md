@@ -4,6 +4,7 @@
 형식: `- [[개념명]] — 별칭1, 별칭2 — 대분류/기술명`
 
 ## cs
+- [[api-adapter-layer]] — API 어댑터, 응답 변환 계층, BFF·프록시 응답 변환 계층, adapter pattern, anti-corruption layer — cs/architecture
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
 - [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
 - [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기 — cs/security
@@ -15,6 +16,8 @@
 
 ## framework
 - [[environment-variables]] — 환경변수, env, NEXT_PUBLIC, .env.local — framework/nextjs
+- [[hydration]] — 하이드레이션, hydration mismatch, 하이드레이션 불일치, useSyncExternalStore, getServerSnapshot — framework/react
+- [[prerendering]] — 사전 렌더링, 정적 렌더링, SSG, ISR, 정적 셸, static shell — framework/nextjs
 
 ## library
 - [[nextauth-callbacks]] — NextAuth 콜백, Auth.js callbacks, jwt 콜백, session 콜백, events.signOut, useSession, getSession — library/next-auth

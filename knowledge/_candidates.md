@@ -14,7 +14,6 @@
 | 테스트 스위트 vs E2E 테스트 | 1 | 2026-12-08 |
 | 전역 예외 필터(NestJS exception filter) | 1 | 2026-12-08 |
 | DTO 화이트리스트 검증(forbidNonWhitelisted) | 1 | 2026-12-08 |
-| BFF·프록시 응답 변환 계층 | 1 | 2026-12-08 |
 | Next.js middleware/proxy(런타임 Edge→Node) | 1 | 2026-12-09 |
 | Next.js 15 비동기 요청 API(params Promise)·React use | 1 | 2026-12-09 |
 | ESLint flat config | 1 | 2026-12-09 |
@@ -29,5 +28,9 @@
 | API 게이트웨이 | 1 | 2026-12-10 |
 | 회귀 테스트(업그레이드 전후 비교) | 1 | 2026-12-10 |
 | AbortSignal.timeout(fetch 타임아웃) | 1 | 2026-12-10 |
+| 동적 import로 번들 분할(지연 로드) | 1 | 2026-12-11 |
+| 기능 플래그(feature flag) | 1 | 2026-12-11 |
+| DB 클라이언트 접속(운영/검증 분리·읽기 전용) | 1 | 2026-12-11 |
+| SQL 집계(GROUP BY·조건부 COUNT) | 1 | 2026-12-11 |
 
-정식 정리로 이동: git worktree(2026-12-10), 카드 유효기간 형식(2026-12-10)
+정식 정리로 이동: git worktree(2026-12-10), 카드 유효기간 형식(2026-12-10), BFF·프록시 응답 변환 계층 → api-adapter-layer(2026-12-11)
