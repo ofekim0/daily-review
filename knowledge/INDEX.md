@@ -5,9 +5,11 @@
 
 ## cs
 - [[api-adapter-layer]] — API 어댑터, 응답 변환 계층, BFF·프록시 응답 변환 계층, adapter pattern, anti-corruption layer — cs/architecture
+- [[api-gateway]] — API 게이트웨이, GW, 단일 진입점, IP 허용 목록, 출발지 IP 접근 제어 — cs/architecture
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
 - [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
 - [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기 — cs/security
+- [[origin-header]] — Origin 헤더, 출처 검사, origin 검증, 허용 origin, CSRF 출처 확인 — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
 - [[x-forwarded-for]] — X-Forwarded-For, XFF, X-Real-IP, 클라이언트 IP, 프록시 뒤 IP — cs/network
 
@@ -27,6 +29,7 @@
 - [[backward-compatible-deploy]] — 하위 호환 배포, 배포 시차 대응, 배포 순서, expand-contract, parallel change — tooling/deployment
 - [[git-worktree]] — git worktree, 워크트리, 브랜치 동시 체크아웃 — tooling/git
 - [[mcp]] — MCP, Model Context Protocol, MCP 서버, 커넥터, 도구 연동 — tooling/ai-tools
+- [[regression-testing]] — 회귀 테스트, regression test, 업그레이드 전후 비교, 동작 불변 확인 — tooling/testing
 
 ## domain
 - [[card-expiry-format]] — 카드 유효기간 형식, MMYY, YYMM, expiry date, 카드 만료일 — domain/payment

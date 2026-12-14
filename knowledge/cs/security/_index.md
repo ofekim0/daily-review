@@ -16,3 +16,9 @@
 
 ## 공개 링크·토큰
 - 🔴 [[idor]]
+
+## 요청 출처 검증 (CSRF)
+- 🔴 [[origin-header]]
+
+## 접근 제어 (IP·서비스 단위)
+- 🔴 [[api-gateway]] (cs/architecture)
