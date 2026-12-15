@@ -6,7 +6,7 @@ status: 🔴
 version: 공통
 aliases: [Origin 헤더, Origin, 출처 검사, origin 검증, 허용 origin, CSRF 출처 확인]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 verified: false
 ---
 
@@ -42,6 +42,20 @@ const isAllowed = (origin?: string): boolean => {
 };
 ```
 
+## 허용 범위 정하기 (보강 2026-12-15)
+- **"우리 도메인 전체"가 아니라 "그 화면이 실제로 열리는 출처"** 로 정한다. 같은 회사 도메인이라도 다른 배포(마케팅 사이트, 백엔드 API 서버)에는 그 화면이 없으므로 허용할 이유가 없다.
+- 범위는 추측하지 말고 **실측**한다: 후보 주소마다 해당 화면 경로를 요청해 실제로 그 화면이 응답하는지 확인한 뒤 목록을 만든다.
+- 남길 이유가 확인되지 않은 출처(오래된 프리뷰 주소, 원격에 없는 브랜치의 배포)는 뺀다.
+- 정확 일치 비교는 `new URL(origin).origin`으로 정규화한 뒤 허용 목록과 같은지 본다. 스킴·호스트·포트가 정리되고(대소문자, 기본 포트), `http`는 자동으로 다른 값이 된다.
+```ts
+const ALLOWED = ['https://pay.example.com', 'https://app.example.com'];
+const ok = (origin?: string) => {
+  if (!origin) return false;
+  try { return ALLOWED.includes(new URL(origin).origin); } catch { return false; }
+};
+```
+- 범위를 좁힌 뒤에는 **새로 막히는 출처**를 정리해 둔다: 프리뷰 배포([[vercel-preview-deployment]]), 앱 WebView가 여는 주소, `Origin: null`을 보내는 환경(샌드박스 iframe 등 — `new URL('null')`은 예외라 거절됨).
+
 ## 자주 하는 실수 / 주의점
 - **`includes` / `startsWith` / 정규식 끝 고정 누락**: 도메인 문자열이 "들어 있는지"만 보면 공격자가 그 문자열을 포함한 도메인을 사서 통과한다. 반드시 호스트를 분해해 **정확히 같은지**(또는 정확한 접미사인지) 비교한다.
 - **하위 도메인 전체 허용(`endsWith('.example.com')`)**: 문자열 포함보다 안전하지만, 하위 도메인 중 하나라도 외부 서비스에 위임돼 있거나 방치된 DNS 기록이 있으면(하위 도메인 탈취) 그 출처에서 오는 요청도 통과한다. 꼭 필요한 호스트만 나열하는 편이 범위가 좁다.
@@ -51,6 +65,7 @@ const isAllowed = (origin?: string): boolean => {
 
 ## 실무에서 마주친 맥락
 - [[2026-12-14]] — 보안 점검 조치 1차로, 서버 프록시의 출처 검사를 문자열 포함 검사에서 URL 분해 후 허용 호스트 비교로 교체(인증값 재사용 공격은 별도 2차 조치로 남김)
+- [[2026-12-15]] — 하위 도메인 전체 허용 대신, 실제로 해당 화면이 열리는 두 주소를 실측해 정확 일치 목록으로 확정(재전송 공격은 [[replay-attack]]에서 별도 설계)
 
 ## 복습 질문
 - `origin.includes('example.com')` 검사를 통과하는 공격자 도메인을 두 개 만들어 보라.

@@ -4,9 +4,9 @@ category: cs/architecture
 tags: [architecture, api-gateway, network, access-control, ip-allowlist]
 status: 🔴
 version: 공통
-aliases: [API 게이트웨이, API Gateway, GW, 게이트웨이, 단일 진입점, IP 허용 목록, IP 화이트리스트, 출발지 IP 접근 제어]
+aliases: [API 게이트웨이, API Gateway, GW, 게이트웨이, 단일 진입점, IP 허용 목록, IP 화이트리스트, 출발지 IP 접근 제어, 발신 IP, egress IP, 고정 IP, Static IPs]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 verified: false
 ---
 
@@ -47,6 +47,15 @@ function accessFilter(req: { sourceIp: string; service: string }) {
 }
 ```
 
+## 서버리스에서 부를 때의 발신 IP (보강 2026-12-15)
+- 서버리스·PaaS(예: Vercel 함수)는 요청마다 다른 인스턴스에서 실행되고, 나가는(egress) IP가 **플랫폼 공용 IP 대역 중 하나로 바뀐다**. 기본 설정으로는 게이트웨이에 알려 줄 고정 IP가 없다.
+- 고정하는 방법
+  1. **플랫폼의 고정 IP 기능**(예: Vercel Static IPs, 유료): 나가는 IP가 정해진 몇 개로 고정된다. 단, 공식 문서상 같은 지역의 **다른 고객과 공유되는 IP**이므로, IP 허용 목록만으로는 "우리 서버만" 통과시키지 못한다. 전용 IP는 상위 기능(Secure Compute 등)으로 따로 제공된다.
+  2. **고정 IP를 가진 자체 서버를 중계로**: 서버리스 → 중계 서버 → 게이트웨이. 비용은 적지만 중계 서버 구축·운영과 호출 주소 변경이 필요하다.
+- 그래서 **IP 허용 목록 + 요청 인증(공유 비밀 키 헤더, 서명 등)을 함께** 쓰는 것이 기본이다. IP는 범위를 좁히는 보조 수단, 키는 "누가 보냈는가"를 증명하는 수단이다.
+- 공유 키를 헤더로 보낼 거면 **전송 구간이 HTTPS여야** 한다. 평문 HTTP면 키가 그대로 보인다 → 게이트웨이가 HTTPS를 먼저 열고, 그 다음 호출 주소(env)를 HTTPS로 바꾼다.
+- 게이트웨이가 응답을 404·차단으로 바꾸는 경우(장애, 보안 대응으로 임시 차단)는 호출하는 쪽 코드·배포 이력만으로 원인을 확정할 수 없다. 게이트웨이 서버 로그가 필요하다.
+
 ## 자주 하는 실수 / 주의점
 - **브라우저가 직접 부르는지, 서버가 부르는지 구분**: 브라우저에서 바로 게이트웨이를 부르면 출발지 IP는 사용자마다 달라 IP 허용 목록을 쓸 수 없다. 서버(프록시)를 거쳐 부르면 출발지는 그 서버의 IP다.
 - **허용 목록을 로그로 만들 때**: "최근 며칠 동안 실제로 들어온 호출"로 목록을 만들면, 그 기간에 한 번도 안 불린 드문 기능(월말 배치, 오류 시에만 부르는 API)이 빠질 수 있다. 코드에서 호출 지점을 직접 대조해야 한다.
@@ -57,13 +66,16 @@ function accessFilter(req: { sourceIp: string; service: string }) {
 ## 실무에서 마주친 맥락
 - [[2026-12-10]] — 외부 연동 호출이 게이트웨이를 거치는 구조를 파악
 - [[2026-12-14]] — 게이트웨이에 출발지 IP·서비스 단위 접근 제어가 도입되기 전, 프론트 서버의 호출이 허용 목록에 모두 있는지와 단일 IP로만 열린 서비스의 IP 고정 여부를 검토
+- [[2026-12-15]] — 서버리스 호스팅의 발신 IP가 고정이 아님을 공식 문서로 확인하고, 고정 IP 기능의 공유 IP 한계·중계 서버 방안을 비교해 공유. 인증 없는 게이트웨이에 키 헤더 인증을 붙이기 위한 공유 사항(HTTPS 선행, 키 전달) 정리. 게이트웨이 404 장애를 호출 측 이력으로 좁히고 로그 확인을 요청
 
 ## 복습 질문
 - "이 서비스는 서버 IP로만 열어 두었다"는 말은 요청과 응답 중 어느 쪽을 기준으로 거른다는 뜻인가?
 - 호출하는 서버의 IP가 바뀌면 어떤 일이 생기고, 이를 막으려면 무엇을 확인해야 하나?
 - 최근 며칠 로그로 만든 허용 목록에서 빠질 수 있는 호출은 어떤 것인가?
+- 플랫폼 고정 IP 기능을 켜도 IP 허용 목록만으로 부족한 이유는?
 
 ## 공식 문서
 - https://microservices.io/patterns/apigateway.html
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
 - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+- https://vercel.com/docs/networking/static-ips

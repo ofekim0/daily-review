@@ -10,3 +10,6 @@
 
 ## 접근 제어
 - 🔴 [[api-gateway]]
+
+## 발신 IP·고정 IP (서버리스)
+- 🔴 [[api-gateway]]

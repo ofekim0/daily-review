@@ -11,3 +11,4 @@
 
 ## 보안 (IP 기반 제한)
 - 🔴 [[x-forwarded-for]]
+- 🔴 [[api-gateway]] (cs/architecture)

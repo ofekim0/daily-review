@@ -2,6 +2,7 @@
 
 ## 인증
 - 🔴 [[jwt]]
+- 🔴 [[replay-attack]]
 - 🔴 [[sso]]
 
 ## 토큰 관리 (발급·갱신·폐기)
@@ -18,6 +19,10 @@
 - 🔴 [[idor]]
 
 ## 요청 출처 검증 (CSRF)
+- 🔴 [[origin-header]]
+
+## 재전송 방지 (1회 사용·nonce·서버 세션)
+- 🔴 [[replay-attack]]
 - 🔴 [[origin-header]]
 
 ## 접근 제어 (IP·서비스 단위)
