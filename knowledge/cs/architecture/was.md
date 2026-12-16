@@ -1,0 +1,69 @@
+---
+title: was
+category: cs/architecture
+tags: [architecture, was, web-server, reverse-proxy, nginx, deployment, logging]
+status: 🔴
+version: 공통
+aliases: [WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, reverse proxy, nginx, 프론트 서버]
+created: 2026-12-16
+updated: 2026-12-16
+verified: false
+---
+
+# WAS (Web Application Server)와 웹 서버
+
+## 한 줄 정의
+**웹 서버**는 요청을 받아 정적 파일을 주거나 뒤로 넘기는 문지기(nginx 등)이고, **WAS**는 요청마다 코드를 실행해 응답을 만들어 내는 서버(Node로 도는 Next.js 서버, Tomcat 위 Spring 등)다.
+
+## 핵심 원리
+- **요청 경로 예시**: 브라우저 → (로드밸런서) → 웹 서버(nginx, 리버스 프록시) → WAS(Next.js 컨테이너) → 백엔드 API 서버 → DB.
+  - 프론트도 Next.js처럼 서버에서 코드를 실행하면 그 서버가 곧 "프론트 WAS"다. 정적 파일만 올리는 SPA라면 WAS 없이 웹 서버(CDN)만 있을 수 있다.
+- **웹 서버(리버스 프록시)가 하는 일**: HTTPS 처리, 도메인·경로별로 뒤쪽 서버에 나눠 주기, 정적 파일 제공, 요청 크기·시간 제한, 접근 로그 기록.
+- **WAS가 하는 일**: 라우팅, 서버 렌더링, API 라우트 실행, 백엔드 중계, 애플리케이션 로그(console, 에러 스택) 출력.
+- **"접속정보"의 의미**: 보통 서버 주소(IP)·SSH 계정·키, 그리고 컨테이너 이름·포트를 말한다. 로그를 보려면 이것이 필요하다.
+- **로그가 층마다 다르다** — 장애 조사에서 가장 중요한 점.
+  - 웹 서버: `access.log`(요청·상태코드), `error.log`(예: `client intended to send too large body`).
+  - WAS: 컨테이너 로그(`docker logs <컨테이너>`), 앱의 에러 출력.
+  - 백엔드: 자체 로그. **앞 층에서 막힌 요청은 백엔드 로그에 아예 없다.** "백엔드에 호출 기록이 없다" = 앞쪽(브라우저·웹 서버·WAS) 어딘가에서 끊겼다는 단서.
+- **층마다 한도가 따로 있다**: 업로드 크기 한도 예 — nginx `client_max_body_size`(초과 시 413), Next.js 프록시 본문 한도(→ [[proxy]]), 백엔드 업로드 설정. 셋 중 가장 작은 값이 실제 한도다.
+
+## 예시
+```nginx
+# 웹 서버(nginx)가 프론트 WAS(Next.js, 3000번)로 넘기는 설정 예
+server {
+  listen 443 ssl;
+  server_name app.example.com;
+
+  client_max_body_size 50m;       # 이 층의 업로드 한도 (넘으면 413)
+
+  location / {
+    proxy_pass http://127.0.0.1:3000;   # 뒤쪽 WAS
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+}
+```
+```bash
+# 층별 로그 보기 (예)
+tail -f /var/log/nginx/error.log          # 웹 서버
+docker logs --since 1h front-app          # 프론트 WAS 컨테이너
+```
+
+## 자주 하는 실수 / 주의점
+- **웹 서버와 WAS를 같은 것으로 생각**: 413을 nginx가 줬는지 WAS가 줬는지에 따라 고칠 곳이 다르다. 오류 문구·응답 헤더(`Server: nginx`)로 어느 층인지 먼저 가린다.
+- **한 층의 한도만 올림**: nginx만 올리고 WAS 한도를 그대로 두면(또는 반대) 여전히 실패한다.
+- **로그 접근 경로를 장애 때 처음 찾음**: 서버 접속 정보·로그 위치·모니터링(Sentry 등) 활성 여부를 평소에 확인해 둔다. → [[sentry]]
+- **WAS 로그에 개인정보 출력**: 요청 본문을 그대로 찍으면 첨부·개인정보가 로그 파일에 남는다.
+
+## 실무에서 마주친 맥락
+- [[2026-12-16]] — 배서 첨부 저장 실패 문의에서 "프론트 WAS 로그를 보라"는 요청을 받고 웹 서버·WAS·백엔드 층을 구분해 원인(프론트 WAS 본문 한도)을 좁힘
+
+## 복습 질문
+- 웹 서버와 WAS는 각각 무슨 일을 하나? Next.js 서버는 어느 쪽인가?
+- "백엔드에 호출 기록이 없다"는 말은 문제 위치에 대해 무엇을 알려 주나?
+- 업로드 한도가 nginx 50MB, WAS 10MB, 백엔드 100MB라면 실제 한도는? 초과 시 어디 로그를 봐야 하나?
+
+## 공식 문서
+- https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
+- https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size
+- https://developer.mozilla.org/en-US/docs/Glossary/Proxy_server

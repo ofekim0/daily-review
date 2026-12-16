@@ -25,5 +25,12 @@
 - 🔴 [[replay-attack]]
 - 🔴 [[origin-header]]
 
+## SMS 인증번호(OTP)·1회용 ticket
+- 🔴 [[replay-attack]]
+
+## 자동로그인·refresh token rotation
+- 🔴 [[jwt]]
+- 🔴 [[race-condition]] (cs/concurrency)
+
 ## 접근 제어 (IP·서비스 단위)
 - 🔴 [[api-gateway]] (cs/architecture)

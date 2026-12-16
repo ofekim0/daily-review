@@ -8,10 +8,12 @@
 - [[api-gateway]] — API 게이트웨이, GW, 단일 진입점, IP 허용 목록, 출발지 IP 접근 제어, 발신 IP, 고정 IP, Static IPs — cs/architecture
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
 - [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
-- [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기 — cs/security
+- [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기, refresh token rotation, 자동로그인 — cs/security
 - [[origin-header]] — Origin 헤더, 출처 검사, origin 검증, 허용 origin, CSRF 출처 확인 — cs/security
-- [[replay-attack]] — 재전송 공격, 리플레이 공격, 인증값 재사용, 1회용 토큰, nonce, 서버 세션 바인딩 — cs/security
+- [[race-condition]] — 경쟁 상태, 레이스 컨디션, 동시 요청, 중복 요청, 요청 합치기, 중복 클릭 방지 — cs/concurrency
+- [[replay-attack]] — 재전송 공격, 리플레이 공격, 인증값 재사용, 1회용 토큰, nonce, 서버 세션 바인딩, SMS 인증 ticket, OTP 우회 — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
+- [[was]] — WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx — cs/architecture
 - [[x-forwarded-for]] — X-Forwarded-For, XFF, X-Real-IP, 클라이언트 IP, 프록시 뒤 IP — cs/network
 
 ## language
@@ -21,6 +23,7 @@
 - [[environment-variables]] — 환경변수, env, NEXT_PUBLIC, .env.local — framework/nextjs
 - [[hydration]] — 하이드레이션, hydration mismatch, 하이드레이션 불일치, useSyncExternalStore, getServerSnapshot — framework/react
 - [[prerendering]] — 사전 렌더링, 정적 렌더링, SSG, ISR, 정적 셸, static shell — framework/nextjs
+- [[proxy]] — Next.js proxy, Next.js middleware, 미들웨어, proxy.ts, proxyClientMaxBodySize, 프록시 본문 한도 — framework/nextjs
 
 ## library
 - [[nextauth-callbacks]] — NextAuth 콜백, Auth.js callbacks, jwt 콜백, session 콜백, events.signOut, useSession, getSession — library/next-auth
