@@ -6,6 +6,7 @@
 ## cs
 - [[api-adapter-layer]] — API 어댑터, 응답 변환 계층, BFF·프록시 응답 변환 계층, adapter pattern, anti-corruption layer — cs/architecture
 - [[api-gateway]] — API 게이트웨이, GW, 단일 진입점, IP 허용 목록, 출발지 IP 접근 제어, 발신 IP, 고정 IP, Static IPs — cs/architecture
+- [[fail-closed]] — fail-closed, fail-open, fail-secure, 판정 불가 차단, 실패 시 차단, 안전한 실패 — cs/security
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
 - [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
 - [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기, refresh token rotation, 자동로그인 — cs/security
@@ -31,6 +32,8 @@
 
 ## tooling
 - [[backward-compatible-deploy]] — 하위 호환 배포, 배포 시차 대응, 배포 순서, expand-contract, parallel change — tooling/deployment
+- [[branch-strategy]] — 브랜치 전략, git 브랜치 동기화, develop→main 반영, git flow, 배포 브랜치 — tooling/git
+- [[git-cherry-pick]] — git cherry-pick, 체리픽, 특정 커밋만 반영, 커밋 골라 옮기기 — tooling/git
 - [[git-worktree]] — git worktree, 워크트리, 브랜치 동시 체크아웃 — tooling/git
 - [[mcp]] — MCP, Model Context Protocol, MCP 서버, 커넥터, 도구 연동 — tooling/ai-tools
 - [[node-version-management]] — Node.js 버전 관리, .nvmrc, engines.node, Docker 베이스 이미지 태그, 런타임 버전, Node 보안 업데이트 — tooling/build

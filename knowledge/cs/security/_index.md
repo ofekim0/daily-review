@@ -14,6 +14,10 @@
 
 ## 인가 (권한 검사)
 - 🔴 [[idor]]
+- 🔴 [[fail-closed]]
+
+## 판정 불가·오류 시 정책 (fail-closed / fail-open)
+- 🔴 [[fail-closed]]
 
 ## 공개 링크·토큰
 - 🔴 [[idor]]
