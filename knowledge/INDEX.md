@@ -4,7 +4,7 @@
 형식: `- [[개념명]] — 별칭1, 별칭2 — 대분류/기술명`
 
 ## cs
-- [[api-adapter-layer]] — API 어댑터, 응답 변환 계층, BFF·프록시 응답 변환 계층, adapter pattern, anti-corruption layer — cs/architecture
+- [[api-adapter-layer]] — API 어댑터, 응답 변환 계층, adapter pattern, anti-corruption layer — cs/architecture
 - [[api-gateway]] — API 게이트웨이, GW, 단일 진입점, IP 허용 목록, 출발지 IP 접근 제어, 발신 IP, 고정 IP, Static IPs — cs/architecture
 - [[fail-closed]] — fail-closed, fail-open, fail-secure, 판정 불가 차단, 실패 시 차단, 안전한 실패 — cs/security
 - [[http-401-403]] — 401, 403, Unauthorized, Forbidden, 인증 만료 처리 — cs/network
