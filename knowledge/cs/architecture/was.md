@@ -1,12 +1,12 @@
 ---
 title: was
 category: cs/architecture
-tags: [architecture, was, web-server, reverse-proxy, nginx, deployment, logging]
+tags: [architecture, was, web-server, reverse-proxy, nginx, deployment, logging, docker, ssh]
 status: 🔴
 version: 공통
-aliases: [WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, reverse proxy, nginx, 프론트 서버]
+aliases: [WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, reverse proxy, nginx, 프론트 서버, docker logs, 컨테이너 로그]
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 verified: false
 ---
 
@@ -26,6 +26,16 @@ verified: false
   - WAS: 컨테이너 로그(`docker logs <컨테이너>`), 앱의 에러 출력.
   - 백엔드: 자체 로그. **앞 층에서 막힌 요청은 백엔드 로그에 아예 없다.** "백엔드에 호출 기록이 없다" = 앞쪽(브라우저·웹 서버·WAS) 어딘가에서 끊겼다는 단서.
 - **층마다 한도가 따로 있다**: 업로드 크기 한도 예 — nginx `client_max_body_size`(초과 시 413), Next.js 프록시 본문 한도(→ [[proxy]]), 백엔드 업로드 설정. 셋 중 가장 작은 값이 실제 한도다.
+
+## WAS 서버 안의 docker 컨테이너와 로그 보기
+- **WAS = 서버 컴퓨터, 앱 = 그 안의 컨테이너**: "WAS"라고 부르는 것은 보통 서버 한 대(IP·CPU·메모리·디스크)이고, 그 안에서 Next.js 같은 앱이 **docker 컨테이너**로 실행된다. 그래서 "WAS 로그 보기" = 서버에 SSH로 들어가 `docker logs`로 컨테이너 출력 보기.
+- **접속 절차(일반적인 흐름)**
+  1. `ssh 계정@서버IP` — 처음 접속이면 "호스트 키를 신뢰하겠냐"(`yes/no`)를 묻는다. 서버 지문이 맞다면 `yes`.
+  2. 비밀번호 입력 — **보안상 화면에 아무것도 안 찍힌다**(`*`도 없음). 입력은 되고 있으니 그대로 치고 Enter. 붙여넣기도 된다.
+  3. `docker ps`로 컨테이너 이름 확인 → `docker logs --since 2h <컨테이너> | grep <키워드>`.
+- **컨테이너 로그는 재배포 때 사라질 수 있다**: 컨테이너를 지우고 새로 만드는 배포 방식이면 이전 로그도 함께 없어진다. 오래 남겨야 하는 로그는 파일·외부 수집 도구(→ [[sentry]])로 보낸다.
+- **코드가 실패를 실패로 기록하지 않으면 로그도 없다**: 외부 서버가 502 같은 오류 응답을 줘도, 우리 코드가 그 응답을 그대로 넘기기만 하면 "실패" 로그가 남지 않는다. 연결 자체가 실패하거나 타임아웃이 나야 로그가 찍히는 구조라면, 로그보다 DB 호출 이력이 더 정확한 근거가 된다.
+- **로그에 보이는 이상한 요청**: 인터넷에 열린 서버에는 취약점 자동 탐색 요청(존재하지 않는 경로, 깨진 헤더)이 늘 들어온다. 장애 시각·우리 기능 경로와 겹치는지로 관련 여부를 가린다.
 
 ## 예시
 ```nginx
@@ -57,13 +67,16 @@ docker logs --since 1h front-app          # 프론트 WAS 컨테이너
 
 ## 실무에서 마주친 맥락
 - [[2026-12-16]] — 배서 첨부 저장 실패 문의에서 "프론트 WAS 로그를 보라"는 요청을 받고 웹 서버·WAS·백엔드 층을 구분해 원인(프론트 WAS 본문 한도)을 좁힘
+- [[2026-12-21]] — 외부 계산 서버 일시 장애 조사 중 운영 프론트 WAS에 SSH로 접속해 docker 컨테이너 로그를 확인, 502가 로그에 남지 않는 이유와 깨진 요청의 관련성 판단
 
 ## 복습 질문
 - 웹 서버와 WAS는 각각 무슨 일을 하나? Next.js 서버는 어느 쪽인가?
 - "백엔드에 호출 기록이 없다"는 말은 문제 위치에 대해 무엇을 알려 주나?
 - 업로드 한도가 nginx 50MB, WAS 10MB, 백엔드 100MB라면 실제 한도는? 초과 시 어디 로그를 봐야 하나?
+- 외부 서버가 502를 줬는데 WAS 로그에 아무것도 없다. 가능한 이유는?
 
 ## 공식 문서
 - https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
 - https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size
 - https://developer.mozilla.org/en-US/docs/Glossary/Proxy_server
+- https://docs.docker.com/reference/cli/docker/container/logs/

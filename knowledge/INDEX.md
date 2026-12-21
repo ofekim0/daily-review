@@ -11,10 +11,13 @@
 - [[idor]] — IDOR, Insecure Direct Object Reference, 안전하지 않은 직접 객체 참조, BOLA, 객체 단위 권한 검사 — cs/security
 - [[jwt]] — JWT, JSON Web Token, 액세스 토큰, 리프레시 토큰, 토큰 폐기, refresh token rotation, 자동로그인 — cs/security
 - [[origin-header]] — Origin 헤더, 출처 검사, origin 검증, 허용 origin, CSRF 출처 확인 — cs/security
+- [[postmessage]] — postMessage, window.opener, 팝업 결과 전달, 콜백 HTML, 창 간 메시지, message 이벤트 — cs/browser
 - [[race-condition]] — 경쟁 상태, 레이스 컨디션, 동시 요청, 중복 요청, 요청 합치기, 중복 클릭 방지 — cs/concurrency
 - [[replay-attack]] — 재전송 공격, 리플레이 공격, 인증값 재사용, 1회용 토큰, nonce, 서버 세션 바인딩, SMS 인증 ticket, OTP 우회 — cs/security
+- [[sensitive-data-masking]] — 민감정보 마스킹, 민감정보 응답 최소화, 카드번호 마스킹, PAN masking, data minimization, excessive data exposure — cs/security
+- [[shared-secret-header-auth]] — 서버 간 공유 비밀 헤더 인증, 서버 토큰 헤더, API 키 헤더, pre-shared key, service token — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
-- [[was]] — WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx — cs/architecture
+- [[was]] — WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx, docker logs, 컨테이너 로그 — cs/architecture
 - [[x-forwarded-for]] — X-Forwarded-For, XFF, X-Real-IP, 클라이언트 IP, 프록시 뒤 IP — cs/network
 
 ## language
@@ -41,4 +44,4 @@
 - [[vercel-preview-deployment]] — Vercel 프리뷰 배포, preview deployment, 미리보기 배포, 운영 배포 — tooling/deployment
 
 ## domain
-- [[card-expiry-format]] — 카드 유효기간 형식, MMYY, YYMM, expiry date, 카드 만료일 — domain/payment
+- [[card-expiry-format]] — 카드 유효기간 형식, MMYY, YYMM, expiry date, 카드 만료일, 유효기간 마스킹 — domain/payment

@@ -20,3 +20,10 @@
 ## 장애 조사 (층별 로그·요청 크기 한도)
 - 🔴 [[was]]
 - 🔴 [[proxy]] (framework/nextjs)
+
+## 서버 접속·컨테이너 로그 (SSH·docker logs)
+- 🔴 [[was]]
+
+## 서버 간 호출 인증
+- 🔴 [[shared-secret-header-auth]] (cs/security)
+- 🔴 [[api-gateway]]

@@ -11,6 +11,18 @@
 ## 개인정보 보호
 - 🔴 [[jwt]]
 - 🔴 [[card-expiry-format]]
+- 🔴 [[sensitive-data-masking]]
+
+## 응답 최소화·마스킹 (카드번호 등)
+- 🔴 [[sensitive-data-masking]]
+- 🔴 [[card-expiry-format]] (domain/payment)
+
+## 서버 간 호출 인증 (공유 비밀·서버 토큰)
+- 🔴 [[shared-secret-header-auth]]
+- 🔴 [[api-gateway]] (cs/architecture)
+
+## 창 간 메시지 검증 (postMessage origin·source)
+- 🔴 [[postmessage]] (cs/browser)
 
 ## 인가 (권한 검사)
 - 🔴 [[idor]]

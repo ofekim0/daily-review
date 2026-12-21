@@ -20,7 +20,6 @@
 | 스냅샷 테스트와 날짜 고정(fake timers) | 1 | 2026-12-09 |
 | git stash | 1 | 2026-12-09 |
 | 변이 시험(mutation testing) | 1 | 2026-12-10 |
-| 서버 간 공유 비밀 헤더 인증 | 2 | 2026-12-10, 2026-12-15 |
 | AbortSignal.timeout(fetch 타임아웃) | 1 | 2026-12-10 |
 | 동적 import로 번들 분할(지연 로드) | 1 | 2026-12-11 |
 | 기능 플래그(feature flag) | 1 | 2026-12-11 |
@@ -33,11 +32,15 @@
 | React 19 ref 전달(Fragment·MUI Modal 자식) | 1 | 2026-12-16 |
 | 실행되지 않는 코드(dead code) 판별 | 1 | 2026-12-16 |
 | OTP 시도 횟수 제한·잠금 | 1 | 2026-12-16 |
-| window.opener 팝업 결과 전달(콜백 HTML·postMessage) | 1 | 2026-12-17 |
 | 혼합 콘텐츠(https 화면 → http 폼 전송) | 1 | 2026-12-17 |
 | ESLint import/order | 1 | 2026-12-17 |
-| 민감정보 응답 최소화(카드번호 마스킹) | 1 | 2026-12-17 |
+| SSH 접속(호스트 키 확인·비밀번호 미표시) | 1 | 2026-12-21 |
+| 팝업 차단과 사용자 동작(window.open 호출 시점) | 1 | 2026-12-21 |
+| EUC-KR 퍼센트 인코딩(URLSearchParams는 UTF-8만) | 1 | 2026-12-21 |
+| InputEvent.inputType·data(IME 입력 처리) | 1 | 2026-12-21 |
+| 추측 불가능한 ID(Math.random vs crypto 난수) | 1 | 2026-12-21 |
+| await 없는 Promise(fire-and-forget)와 서버 응답 순서 | 1 | 2026-12-21 |
 
-정식 정리로 이동: git 브랜치 동기화 → branch-strategy(2026-12-17), git cherry-pick → git-cherry-pick(2026-12-17), git worktree(2026-12-10), 카드 유효기간 형식(2026-12-10), BFF·프록시 응답 변환 계층 → api-adapter-layer(2026-12-11), API 게이트웨이 → api-gateway(2026-12-14), 회귀 테스트 → regression-testing(2026-12-14), Node.js 버전 관리 → node-version-management(2026-12-15), 1회용 토큰·서버 간 인증 상태 공유 → replay-attack(2026-12-15), Vercel preview 배포 → vercel-preview-deployment(2026-12-15), Next.js middleware/proxy → proxy(2026-12-16), 경쟁 상태 → race-condition(2026-12-16)
+정식 정리로 이동: 민감정보 응답 최소화 → sensitive-data-masking(2026-12-21), window.opener 팝업 결과 전달 → postmessage(2026-12-21), 서버 간 공유 비밀 헤더 인증 → shared-secret-header-auth(2026-12-21), git 브랜치 동기화 → branch-strategy(2026-12-17), git cherry-pick → git-cherry-pick(2026-12-17), git worktree(2026-12-10), 카드 유효기간 형식(2026-12-10), BFF·프록시 응답 변환 계층 → api-adapter-layer(2026-12-11), API 게이트웨이 → api-gateway(2026-12-14), 회귀 테스트 → regression-testing(2026-12-14), Node.js 버전 관리 → node-version-management(2026-12-15), 1회용 토큰·서버 간 인증 상태 공유 → replay-attack(2026-12-15), Vercel preview 배포 → vercel-preview-deployment(2026-12-15), Next.js middleware/proxy → proxy(2026-12-16), 경쟁 상태 → race-condition(2026-12-16)
 
-다음 정리 1순위: CI 빌드 속도와 Docker 레이어 캐시(2회), 서버 간 공유 비밀 헤더 인증(2회, 12-15는 [[api-gateway]] 보강으로 일부 다룸) — 한도 초과로 보류
+다음 정리 1순위: CI 빌드 속도와 Docker 레이어 캐시(2회) — 한도 초과로 보류
