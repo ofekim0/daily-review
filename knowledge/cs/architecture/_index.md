@@ -16,6 +16,10 @@
 
 ## 서버 구성 (웹 서버·WAS·리버스 프록시)
 - 🔴 [[was]]
+- 🔴 [[tls-termination]] (cs/network)
+
+## 운영 서버 설정 변경 (nginx·sudo)
+- 🔴 [[was]]
 
 ## 장애 조사 (층별 로그·요청 크기 한도)
 - 🔴 [[was]]

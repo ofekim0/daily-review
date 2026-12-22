@@ -8,7 +8,6 @@
 | DNS | 1 | 2026-12-04 |
 | Windows 작업 스케줄러(창 없이 실행, conhost --headless) | 1 | 2026-12-04 |
 | 레거시 저장값과 현재 선택지 불일치(데이터 호환) | 1 | 2026-12-04 |
-| CI 빌드 속도와 Docker 레이어 캐시(PR마다 이미지 빌드) | 2 | 2026-12-08, 2026-12-15 |
 | 테스트 스위트 vs E2E 테스트 | 1 | 2026-12-08 |
 | 전역 예외 필터(NestJS exception filter) | 1 | 2026-12-08 |
 | DTO 화이트리스트 검증(forbidNonWhitelisted) | 1 | 2026-12-08 |
@@ -34,13 +33,12 @@
 | OTP 시도 횟수 제한·잠금 | 1 | 2026-12-16 |
 | 혼합 콘텐츠(https 화면 → http 폼 전송) | 1 | 2026-12-17 |
 | ESLint import/order | 1 | 2026-12-17 |
-| SSH 접속(호스트 키 확인·비밀번호 미표시) | 1 | 2026-12-21 |
 | 팝업 차단과 사용자 동작(window.open 호출 시점) | 1 | 2026-12-21 |
 | EUC-KR 퍼센트 인코딩(URLSearchParams는 UTF-8만) | 1 | 2026-12-21 |
 | InputEvent.inputType·data(IME 입력 처리) | 1 | 2026-12-21 |
 | 추측 불가능한 ID(Math.random vs crypto 난수) | 1 | 2026-12-21 |
 | await 없는 Promise(fire-and-forget)와 서버 응답 순서 | 1 | 2026-12-21 |
+| 리눅스 파일 권한(chmod 600·640, 소유자·그룹) | 1 | 2026-12-22 |
+| 저장소에 커밋된 비밀값(토큰 폐기·git 이력) | 1 | 2026-12-22 |
 
-정식 정리로 이동: 민감정보 응답 최소화 → sensitive-data-masking(2026-12-21), window.opener 팝업 결과 전달 → postmessage(2026-12-21), 서버 간 공유 비밀 헤더 인증 → shared-secret-header-auth(2026-12-21), git 브랜치 동기화 → branch-strategy(2026-12-17), git cherry-pick → git-cherry-pick(2026-12-17), git worktree(2026-12-10), 카드 유효기간 형식(2026-12-10), BFF·프록시 응답 변환 계층 → api-adapter-layer(2026-12-11), API 게이트웨이 → api-gateway(2026-12-14), 회귀 테스트 → regression-testing(2026-12-14), Node.js 버전 관리 → node-version-management(2026-12-15), 1회용 토큰·서버 간 인증 상태 공유 → replay-attack(2026-12-15), Vercel preview 배포 → vercel-preview-deployment(2026-12-15), Next.js middleware/proxy → proxy(2026-12-16), 경쟁 상태 → race-condition(2026-12-16)
-
-다음 정리 1순위: CI 빌드 속도와 Docker 레이어 캐시(2회) — 한도 초과로 보류
+정식 정리로 이동: CI 빌드 속도와 Docker 레이어 캐시 → docker-layer-cache(2026-12-22), SSH 접속 → was의 섹션으로 포함(2026-12-22), 민감정보 응답 최소화 → sensitive-data-masking(2026-12-21), window.opener 팝업 결과 전달 → postmessage(2026-12-21), 서버 간 공유 비밀 헤더 인증 → shared-secret-header-auth(2026-12-21), git 브랜치 동기화 → branch-strategy(2026-12-17), git cherry-pick → git-cherry-pick(2026-12-17), git worktree(2026-12-10), 카드 유효기간 형식(2026-12-10), BFF·프록시 응답 변환 계층 → api-adapter-layer(2026-12-11), API 게이트웨이 → api-gateway(2026-12-14), 회귀 테스트 → regression-testing(2026-12-14), Node.js 버전 관리 → node-version-management(2026-12-15), 1회용 토큰·서버 간 인증 상태 공유 → replay-attack(2026-12-15), Vercel preview 배포 → vercel-preview-deployment(2026-12-15), Next.js middleware/proxy → proxy(2026-12-16), 경쟁 상태 → race-condition(2026-12-16)

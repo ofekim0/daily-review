@@ -13,11 +13,13 @@
 - [[origin-header]] — Origin 헤더, 출처 검사, origin 검증, 허용 origin, CSRF 출처 확인 — cs/security
 - [[postmessage]] — postMessage, window.opener, 팝업 결과 전달, 콜백 HTML, 창 간 메시지, message 이벤트 — cs/browser
 - [[race-condition]] — 경쟁 상태, 레이스 컨디션, 동시 요청, 중복 요청, 요청 합치기, 중복 클릭 방지 — cs/concurrency
-- [[replay-attack]] — 재전송 공격, 리플레이 공격, 인증값 재사용, 1회용 토큰, nonce, 서버 세션 바인딩, SMS 인증 ticket, OTP 우회 — cs/security
+- [[replay-attack]] — 재전송 공격, 리플레이 공격, 인증값 재사용, 1회용 토큰, nonce, 서버 세션 바인딩, SMS 인증 ticket, OTP 우회, 인증 유효시간, step-up 재인증 — cs/security
 - [[sensitive-data-masking]] — 민감정보 마스킹, 민감정보 응답 최소화, 카드번호 마스킹, PAN masking, data minimization, excessive data exposure — cs/security
 - [[shared-secret-header-auth]] — 서버 간 공유 비밀 헤더 인증, 서버 토큰 헤더, API 키 헤더, pre-shared key, service token — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
-- [[was]] — WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx, docker logs, 컨테이너 로그 — cs/architecture
+- [[tls-termination]] — TLS 종료, SSL 종료, http→https 리다이렉트, 80 포트와 443 포트, X-Forwarded-Proto, 무한 리다이렉트 — cs/network
+- [[was]] — nginx 설정 변경, SSH 접속, WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx, docker logs, 컨테이너 로그 — cs/architecture
+- [[web-storage]] — sessionStorage, localStorage, 웹 스토리지, 탭 저장소, 새로고침 상태 유지, 모듈 변수 수명 — cs/browser
 - [[x-forwarded-for]] — X-Forwarded-For, XFF, X-Real-IP, 클라이언트 IP, 프록시 뒤 IP — cs/network
 
 ## language
@@ -36,6 +38,7 @@
 ## tooling
 - [[backward-compatible-deploy]] — 하위 호환 배포, 배포 시차 대응, 배포 순서, expand-contract, parallel change — tooling/deployment
 - [[branch-strategy]] — 브랜치 전략, git 브랜치 동기화, develop→main 반영, git flow, 배포 브랜치 — tooling/git
+- [[docker-layer-cache]] — Docker 레이어 캐시, 도커 빌드 캐시, CI 빌드 속도, 이미지 빌드 속도, 멀티 스테이지 빌드 — tooling/build
 - [[git-cherry-pick]] — git cherry-pick, 체리픽, 특정 커밋만 반영, 커밋 골라 옮기기 — tooling/git
 - [[git-worktree]] — git worktree, 워크트리, 브랜치 동시 체크아웃 — tooling/git
 - [[mcp]] — MCP, Model Context Protocol, MCP 서버, 커넥터, 도구 연동 — tooling/ai-tools

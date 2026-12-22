@@ -41,6 +41,11 @@
 - 🔴 [[replay-attack]]
 - 🔴 [[origin-header]]
 
+## 인증 유효시간·민감 동작 재인증
+- 🔴 [[replay-attack]]
+- 🔴 [[fail-closed]]
+- 🔴 [[web-storage]] (cs/browser)
+
 ## SMS 인증번호(OTP)·1회용 ticket
 - 🔴 [[replay-attack]]
 
