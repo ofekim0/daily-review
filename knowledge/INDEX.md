@@ -14,11 +14,14 @@
 - [[postmessage]] — postMessage, window.opener, 팝업 결과 전달, 콜백 HTML, 창 간 메시지, message 이벤트 — cs/browser
 - [[race-condition]] — 경쟁 상태, 레이스 컨디션, 동시 요청, 중복 요청, 요청 합치기, 중복 클릭 방지 — cs/concurrency
 - [[replay-attack]] — 재전송 공격, 리플레이 공격, 인증값 재사용, 1회용 토큰, nonce, 서버 세션 바인딩, SMS 인증 ticket, OTP 우회, 인증 유효시간, step-up 재인증 — cs/security
+- [[request-timeout]] — 요청 타임아웃, HTTP 타임아웃, 접속 타임아웃, connect timeout, 응답 타임아웃, AbortSignal.timeout, fetch 타임아웃, http.Agent, keepAlive — cs/network
+- [[secret-management]] — 비밀값 관리, 시크릿 관리, 저장소에 커밋된 비밀값, 토큰 폐기, 키 교체, secret rotation, .npmrc 토큰, GitHub Secrets, 서명 키 교체 — cs/security
 - [[sensitive-data-masking]] — 민감정보 마스킹, 민감정보 응답 최소화, 카드번호 마스킹, PAN masking, data minimization, excessive data exposure — cs/security
+- [[session-cookie]] — 세션 쿠키, 서버 세션, 세션 ID, HttpOnly, Secure, SameSite, 기기 쿠키, 기억된 기기, remember device, 세션 저장소 — cs/security
 - [[shared-secret-header-auth]] — 서버 간 공유 비밀 헤더 인증, 서버 토큰 헤더, API 키 헤더, pre-shared key, service token — cs/security
 - [[sso]] — SSO, Single Sign-On, 싱글 사인온, 키 방식 로그인 — cs/security
 - [[tls-termination]] — TLS 종료, SSL 종료, http→https 리다이렉트, 80 포트와 443 포트, X-Forwarded-Proto, 무한 리다이렉트 — cs/network
-- [[was]] — nginx 설정 변경, SSH 접속, WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx, docker logs, 컨테이너 로그 — cs/architecture
+- [[was]] — nginx 설정 변경, nginx 업그레이드, SSH 접속, WAS, Web Application Server, 웹 애플리케이션 서버, 웹 서버, 리버스 프록시, nginx, docker logs, 컨테이너 로그 — cs/architecture
 - [[web-storage]] — sessionStorage, localStorage, 웹 스토리지, 탭 저장소, 새로고침 상태 유지, 모듈 변수 수명 — cs/browser
 - [[x-forwarded-for]] — X-Forwarded-For, XFF, X-Real-IP, 클라이언트 IP, 프록시 뒤 IP — cs/network
 

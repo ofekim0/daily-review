@@ -3,7 +3,17 @@
 ## 인증
 - 🔴 [[jwt]]
 - 🔴 [[replay-attack]]
+- 🔴 [[session-cookie]]
 - 🔴 [[sso]]
+
+## 세션·쿠키 (HttpOnly·SameSite·기억된 기기)
+- 🔴 [[session-cookie]]
+- 🔴 [[web-storage]] (cs/browser)
+
+## 비밀값 보관·폐기·교체
+- 🔴 [[secret-management]]
+- 🔴 [[shared-secret-header-auth]]
+- 🔴 [[environment-variables]] (framework/nextjs)
 
 ## 토큰 관리 (발급·갱신·폐기)
 - 🔴 [[jwt]]
@@ -38,6 +48,7 @@
 - 🔴 [[origin-header]]
 
 ## 재전송 방지 (1회 사용·nonce·서버 세션)
+- 🔴 [[session-cookie]]
 - 🔴 [[replay-attack]]
 - 🔴 [[origin-header]]
 
